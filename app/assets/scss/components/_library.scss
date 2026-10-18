@@ -306,6 +306,7 @@ library {
       a {
         pointer-events: none;
         background: transparent !important;
+        border-block: 1px solid transparent !important;
       }
     }
 
@@ -347,6 +348,48 @@ library {
   library-entry {
     position: relative;
 
+    &[data-reference-type] {
+      mi[type-icon] {
+        position: absolute;
+        // top: 50%;
+        bottom: 8px;
+        right: 8px;
+        // translate: 0 -50%;
+        width: 24px;
+        height: 24px;
+        border-radius: 12px;
+        background: $slighterer-light;
+        z-index: 0;
+      }
+
+      &[data-reference-type="album"] {
+        mi[type-icon]::before {
+          content: "album";
+          color: $quadro;
+        }
+      }
+
+      &[data-reference-type="playlist"] {
+        mi[type-icon]::before {
+          content: "view_agenda";
+          color: $tertiary;
+        }
+      }
+      &[data-reference-type="artist"] {
+        mi[type-icon]::before {
+          content: "artist";
+          color: $secondary;
+        }
+      }
+
+      &[data-reference-type="track"] {
+        mi[type-icon]::before {
+          content: "music_note";
+          color: $primary;
+        }
+      }
+    }
+
     &:first-of-type {
       [edit-actions] {
         [move-up] {
@@ -368,18 +411,14 @@ library {
     [edit-actions] {
       position: absolute;
       z-index: 2;
-      right: 4px;
+      right: 0;
       top: 50%;
       translate: 0 -50%;
       visibility: hidden;
       opacity: 0;
       transition: all 0.1s linear;
-      background: #2e1f3a;
-      background: linear-gradient(
-        270deg,
-        rgba(46, 31, 58, 0.4) 78%,
-        rgba(46, 31, 58, 0) 100%
-      );
+      background: $bg;
+      background: linear-gradient(270deg, $bg 78%, rgba(46, 31, 58, 0) 100%);
       padding: 12px;
       padding-left: 32px;
       border-radius: 0 12px 12px 0;

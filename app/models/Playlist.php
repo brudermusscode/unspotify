@@ -9,7 +9,7 @@ use Bruder\Model\Track;
 class Playlist extends Bruder
 {
 
-  const string ICON = "stacks";
+  const string ICON = "view_agenda";
   const string COLOR = "tertiary";
 
   /**
@@ -49,16 +49,11 @@ class Playlist extends Bruder
     ]);
 
     /**
-     * @var ?Bookmark
-     */
-    $LatestBookmark = Bookmark::latest()->first();
-
-    /**
      * Create a Bookmark.
      */
     $Object->bookmark()
       ->create([
-        "view_index" => ($LatestBookmark?->view_index ?? 0) + 1,
+        "view_index" => (Bookmark::count()) + 1,
         "type" => "playlist",
       ]);
 

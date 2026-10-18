@@ -46,10 +46,10 @@ export const sync_files = () => {
         overlay.find("[subtext]").innerHTML = "Much wow. So new.";
 
         overlay.removeAttribute("changing");
-
-        setTimeout(() => {
-          window.location.replace("/");
-        }, 2000);
+        overlay.deactivate();
+        //         setTimeout(() => {
+        //           window.location.replace("/");
+        //         }, 2000);
       }, 400);
     },
   });
@@ -830,7 +830,7 @@ export const extend = () => {
 };
 
 export const shrinked_due_to_window_scrolled = () => {
-  return document.body.scrollHeight - window.scrollY - window.innerHeight <= 60;
+  return document.body.scrollHeight - window.scrollY - window.innerHeight <= 20;
 };
 
 document.addEventListener("DOMContentLoaded", async function () {

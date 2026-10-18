@@ -54,9 +54,10 @@ export const close_bruder = () => {
 
   if (!bruder || !bruder.hasAttribute("active")) return;
 
+  bruder.deactivate();
+
   if (!Player.shrinked_due_to_window_scrolled()) Player.extend();
 
-  bruder.deactivate();
   player.removeAttribute("style");
 };
 

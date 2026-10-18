@@ -88,6 +88,17 @@ $in_album ??= false;
         Hinzufügen zu…
       </menu-option>
 
+      <?php
+
+      # TODO: Decide which album to edit when more than 1
+      if ($Track->albums->count() === 1) : ?>
+        <menu-option request-get="album:edit"
+          data-id="<?= $Track->albums->first()->id ?>" has-sub>
+          <mi>edit_square</mi>
+          Album bearbeiten
+        </menu-option>
+      <?php endif; ?>
+
       <menu-option request="track:delete" data-id="<?= $Track->id ?>"
         shadow-submit update-current-track update-library reload color=light-red has-sub>
         <mi>emoji_symbols</mi>

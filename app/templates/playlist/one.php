@@ -86,14 +86,15 @@ else :
      * + No Tracks
      */
     if (!$Playlist->tracks->count()) : ?>
-      <div style="border:2px dotted #fff158;" background=hover-dark fl fldircol jucc alic gap pblock62 rounded=wide>
+      <div background=slight-dark fl fldircol jucc alic gap pblock62 rounded=wide>
         <div fl fldircol gap=smolest tac>
-          <p text midler semibold>Bruder, nichts drin.</p>
+          <p text midplus bold>Nichts drin</p>
           <p text>Such was schönes aus</p>
         </div>
         <mbutton request-get="playlist:track:new" data-id="<?= $Playlist->id ?>"
-          material size=mid background=primary color=primary-text icon-only ovhid>
-          <mi style="font-size:52px;position:absolute;bottom:-12px;left:-12px;">list_alt_add</mi>
+          material size=mid icon-only ovhid>
+          <mi style="font-size:52px;position:absolute;bottom:-12px;left:-12px;">
+            list_alt_add</mi>
         </mbutton>
       </div>
     <?php endif; ?>

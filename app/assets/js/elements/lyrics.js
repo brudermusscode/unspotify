@@ -106,6 +106,7 @@ export const fullscreen = () => {
   if (!lyrics) return;
 
   setTimeout(() => {
+    Player.shrink();
     lyrics.activate();
     placeholder.activate();
     __player.lyrics.fullscreen = true;
@@ -125,6 +126,8 @@ export const close_fullscreen = () => {
   lyrics.deactivate();
   placeholder.deactivate();
   __player.lyrics.fullscreen = false;
+
+  if (!Player.shrinked_due_to_window_scrolled()) Player.extend();
 
   setTimeout(() => {
     scroll_to_current_line();
