@@ -120,7 +120,7 @@ if [ -d "musikbruder" ]; then
 fi
 
 # + Clone GitHub
-REPO="https://github.com/brudermusscode/Musik.git"
+REPO="https://github.com/brudermusscode/unspotify.git"
 BRANCH="deploy"
 [ -n "$TESTING" ] && BRANCH="test"
 ciecho "$GREY" "Kloniere $REPO (Branch: $BRANCH)…"
