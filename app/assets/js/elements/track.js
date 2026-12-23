@@ -1,6 +1,5 @@
 import * as Frontend from "../framework/frontend";
 import * as Request from "../framework/requests";
-import * as Page from "../framework/page";
 
 let __timeout;
 

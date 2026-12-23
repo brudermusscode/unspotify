@@ -5,6 +5,7 @@ import * as Frontend from "../framework/frontend";
 import * as Cookie from "../framework/cookie";
 import * as Global from "../pages/global";
 import * as Lyrics from "../elements/lyrics";
+import * as Page from "../framework/page";
 
 const ADD_LISTEN_TIMEOUT_MS = 10000;
 const __add_listen_timeout = null;
@@ -24,7 +25,6 @@ const current_track_video_path = "current-track cover video";
  */
 export const sync_files = () => {
   let overlay = document.find("syncing-overlay");
-  // overlay.activate();
 
   $.ajax({
     url: "/track/sync",
@@ -33,23 +33,25 @@ export const sync_files = () => {
       console.log(`%c▒ ${data.message}`, `color: ${job_color};`);
 
       if (!data.data.new) {
-        document.body.setAttribute("toggled", false);
         overlay.deactivate();
+        document.body.setAttribute("toggled", false);
 
         return;
       }
 
       overlay.setAttribute("changing", true);
+
       setTimeout(() => {
         overlay.find("[title]").innerHTML =
           `Hab ${data.data.new} neue gefunden!`;
         overlay.find("[subtext]").innerHTML = "Much wow. So new.";
-
         overlay.removeAttribute("changing");
-        overlay.deactivate();
-        //         setTimeout(() => {
-        //           window.location.replace("/");
-        //         }, 2000);
+
+        setTimeout(() => {
+          overlay.deactivate();
+          Page.reload();
+          document.body.setAttribute("toggled", false);
+        }, 2000);
       }, 400);
     },
   });

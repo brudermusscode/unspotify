@@ -169,7 +169,7 @@ if [ -d $MUSIC_DIR ]; then
 
 	if [ "$link_music" == "ja" ]; then
 		MUSIC_DIR_LINKED="yes"
-		REPLACEMENT="- $MUSIC_DIR:/data/public/data/user/1/tracks/local"
+		REPLACEMENT="- $MUSIC_DIR:/data/public/data/user/1/tracks"
 	fi
 fi
 
@@ -177,7 +177,7 @@ fi
 # the sync base dir in the app.
 if [ -n "$MUSIC_DIR_LINKED" ]; then
 	ciecho "$GREY" "Verlinke lokale Musik-Bib…"
-	mkdir -p public/data/user/1/tracks/local
+	mkdir -p public/data/user/1/tracks
 fi
 
 ciecho "$GREY" "Compose Dummy-Datei aufbereiten…"

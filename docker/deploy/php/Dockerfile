@@ -1,16 +1,17 @@
-FROM php:8.5-fpm
+FROM php:8.5.12-fpm-alpine
 
-RUN DEBIAN_FRONTEND=noninteractive apt update -y \
-    && apt install -y \
-    libicu-dev \
-    libcurl4-openssl-dev \
+RUN DEBIAN_FRONTEND=noninteractive apk update \
+    && apk add \
+    icu-dev \
+    curl-dev \
     libzip-dev \
-    libfreetype6-dev \
-    libjpeg62-turbo-dev \
+    freetype-dev \
+    jpeg-dev \
     libpng-dev \
-    libgif-dev \
+    giflib-dev \
     libavif-dev \
-    libwebp-dev
+    libwebp-dev \
+    ffmpeg
 
 # Set the production php.ini to default
 RUN cp /usr/local/etc/php/php.ini-production /usr/local/etc/php/php.ini
